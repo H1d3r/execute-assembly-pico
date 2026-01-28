@@ -76,10 +76,10 @@ void run_clr_pico(WIN32FUNCS * funcs, char * srcPico, WCHAR *assemblyArgs[], siz
 void go() {
 	// Resolve necessary WIN32 APIs.
 	WIN32FUNCS funcs;
-	funcs.LoadLibraryA = KERNEL32$LoadLibraryA;
-	funcs.GetProcAddress = KERNEL32$GetProcAddress;
-	funcs.VirtualAlloc = KERNEL32$VirtualAlloc;
-	funcs.VirtualFree = KERNEL32$VirtualFree;
+	funcs.LoadLibraryA = (void *) KERNEL32$LoadLibraryA;
+	funcs.GetProcAddress = (void *) KERNEL32$GetProcAddress;
+	funcs.VirtualAlloc = (void *) KERNEL32$VirtualAlloc;
+	funcs.VirtualFree = (void *) KERNEL32$VirtualFree;
 	
 	// Get a pointer to the section containing our PICO.
 	char *pico = findAppendedPICO();

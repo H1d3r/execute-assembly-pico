@@ -6,7 +6,7 @@ A PICO for Crystal Palace that implements native CLR hosting to execute an appen
 
 ## Building
 
-You will need MinGW GCC, the zip utility, and a `crystal-palace` directory containing the CPL executables needed to link the project. Modify `config.spec` to specify the .NET assembly you want to link with the project and the commandline arguments you want to pass.
+You will need MinGW GCC, the zip utility, and the CPL executables needed to link the project. Modify `config.spec` to specify the .NET assembly you want to link with the project and the commandline arguments you want to pass. Modify `Makefile` to specify the location of `crystalpalace.jar`.
 
 To build the PICO by itself (as a COFF), run `make pico`. To build the example runner and link it with the PICO, run `make runner`.
 
